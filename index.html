@@ -1,183 +1,229 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>HBD love</title>	    
-    <link type="text/css" rel="stylesheet" href="./file/default.css">
-    <script type="text/javascript" src="./file/jquery.min.js"></script>
-    <script type="text/javascript" src="./file/jscex.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-parser.js"></script>
-    <script type="text/javascript" src="./file/jscex-jit.js"></script>
-    <script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
-    <script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
-    <script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
-    <script>
-        function playAudio() {
-            var audio = document.getElementById("myAudio");
-            audio.play();
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Queen! ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fccbdb 100%);
+            overflow-x: hidden;
         }
-    </script>
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Heavy Floating Hearts Animation */
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 5s linear infinite;
+            will-change: transform, opacity;
+        }
+
+        /* Perfect Heart-shaped Photo Frame */
+        .heart-photo-container {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            /* Precise heart custom geometric mask */
+            clip-path: polygon(50% 15%, 80% 0%, 100% 20%, 100% 50%, 50% 95%, 0% 50%, 0% 20%, 20% 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: auto;
+            background-color: #ffe4e6;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 15px 35px rgba(244, 63, 94, 0.4));
+        }
+        .heart-photo-container:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+        .heart-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
 </head>
-<body>
-    <div id="main">
-        <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
-        <audio autoplay="autoplay" height="100" width="100" id="myAudio">
-            <source src="aud.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="aud.mp3" />
-        </audio>
-        <div id="wrap">
-            <div id="text">
-                <div id="code">
-                    <span class="say">Happy Birthday M</span><br>
-                    <span class="say">May Allah bless you 🍀</span><br>
-                    <span class="say">And give u many happiness 💕</span><br>
-                    <span class="say">I loved you ❤️</span><br>
-                    <span class="say">And I will always love u 🥺 ❤️</span><br>
-                    <span class="say">Hope u have a great day today ❤️😘</span><br>
-                    <span class="say">My beautiful wife 💞</span><br>
-                </div>
-            </div>
-            <div id="clock-box">
-                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span> <!-- Change to "6940 days..." if needed -->
-            </div>
-            <canvas id="canvas" width="1100" height="680"></canvas>
-        </div>
+<body class="relative min-h-screen flex flex-col items-center justify-between p-4 pb-20">
+
+    <audio id="bg-music" loop>
+        <source src="birthday-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <div class="w-full text-center z-10 mt-10 px-4">
+        <h1 class="romantic-title text-5xl md:text-8xl text-pink-600 font-bold tracking-wide drop-shadow-lg animate-pulse">
+            👑 Happy Birthday, My Queen ❤️👑
+        </h1>
+        <div class="w-32 h-1 bg-pink-500 mx-auto mt-4 rounded-full"></div>
     </div>
 
+    <header id="birthday-header" class="text-center z-10 my-10 opacity-0 translate-y-10 transition-all duration-1000 ease-in-out hidden">
+        <h2 class="romantic-title text-6xl md:text-8xl text-pink-600 font-bold drop-shadow-xl">
+            Happy Birthday, Jaan ❤️!
+        </h2>
+        <p class="text-gray-700 mt-2 text-sm md:text-base tracking-wide uppercase font-semibold">
+            Celebrating the most beautiful girl in the universe
+        </p>
+    </header>
+
+    <main id="story-section" class="w-full max-w-4xl z-10 flex flex-col items-center gap-12 text-center pb-24 mt-8">
+        
+        <div id="intro-msg" class="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-2xl text-center border border-pink-100">
+            <h3 class="romantic-title text-4xl text-pink-500 mb-4">For Love Of My life ✉️</h3>
+            <p class="text-gray-700 leading-relaxed italic md:text-lg">
+                Today is the most beautiful day for me because it's your birthday. 🎂❤️
+
+               <br>   My world feels so much sweeter because you are in it. Your little smiles and all the beautiful moments we share are the source of my happiness.
+
+                And now, here’s the most beautiful part of this story — you. ✨🥰❤️
+
+               <br>   Just a collection of your precious smiles, your lovely moments, and the person who makes my world brighter every single day. 📸💕
+
+             <br>   Happy Birthday, My Queen. 👑❤️                       
+            </p>
+            <button onclick="startStory()" class="mt-8 bg-pink-500 hover:bg-pink-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg transition-all transform hover:scale-105 tracking-wider text-sm md:text-base cursor-pointer">
+                CLICK TO OPEN MY HEART ✨
+            </button>
+        </div>
+
+        <div id="memories-container" class="w-full max-w-2xl flex flex-col gap-16 opacity-0 translate-y-10 transition-all duration-1000 hidden">
+            
+            <div class="memory-item flex flex-col items-center gap-4">
+                <div class="heart-photo-container">
+                    <img src="19ccbafc643c4dc484361fecdb01ea97.jpg" alt="Her Moment 1">
+                </div>
+                <p class="text-gray-700 font-semibold italic text-lg px-6 py-3 bg-white/70 rounded-full shadow-sm">
+                   I adore your playful, childish side ❤️✨
+                </p>
+            </div>
+
+            <div class="memory-item flex flex-col items-center gap-4">
+                <div class="heart-photo-container">
+                    <img src="cop1.jpg" alt="Her Moment 2">
+                </div>
+                <p class="text-gray-700 font-semibold italic text-lg px-6 py-3 bg-white/70 rounded-full shadow-sm">
+                    Your smile is my favorite kind of magic. ✨😊❤️
+                </p>
+            </div>
+
+            <div class="memory-item flex flex-col items-center gap-4">
+                <div class="heart-photo-container">
+                    <img src="0PqJ6pav.jpg" alt="Her Moment 3">
+                </div>
+                <p class="text-gray-700 font-semibold italic text-lg px-6 py-3 bg-white/70 rounded-full shadow-sm">
+                    Years may pass, but your smile remains just as beautiful. 😊💕
+                </p>
+            </div>
+            
+            <button onclick="showFinalWish()" class="mt-8 bg-pink-500 hover:bg-pink-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg transition-all transform hover:scale-105 tracking-wide cursor-pointer">
+                SEE YOUR MIDNIGHT SURPRISE! 🎁
+            </button>
+        </div> 
+
+        <div id="final-wish" class="opacity-0 translate-y-10 transition-all duration-1000 mt-6 bg-white/90 backdrop-blur-md p-10 rounded-2xl shadow-xl w-full max-w-2xl border border-pink-100 text-center hidden">
+            <h3 class="romantic-title text-5xl text-pink-600 mb-6">Happy Birthday, My Whole World! ❤️</h3>
+            <p class="text-gray-700 leading-relaxed italic md:text-lg mb-6">
+               It's 12 AM, and your special day has finally begun. 🎉❤️
+               <br><br>
+               You are the most beautiful person in my life. I hope every moment of your day is filled with joy, laughter, and happiness, and that all your dreams come true.
+               <br><br>
+               I love you more than words can say. 🤗❤️
+               <br><br>
+               Happy Birthday, My Love! 🎂✨💖
+            </p>
+            <div class="text-6xl md:text-7xl animate-bounce mt-4">
+                👑👸❤️
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-pink-700 font-medium z-10">
+        Made with ❤️ by Your Favorite Person
+    </footer>
+
     <script>
-    (function() {
-        var canvas = $('#canvas');
-		
-        if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
-        }
+        const music = document.getElementById('bg-music');
+        let musicStarted = false;
 
-        var width = canvas.width();
-        var height = canvas.height();        
-        canvas.attr("width", width);
-        canvas.attr("height", height);
-
-        var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
-            ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(err => console.log("Audio play deferred"));
+                musicStarted = true;
             }
         }
 
-        var tree = new Tree(canvas[0], width, height, opts);
-        var seed = tree.seed;
-        var foot = tree.footer;
-        var hold = 1;
+        function startStory() {
+            startMusic();
+            document.getElementById('intro-msg').classList.add('opacity-0');
+            setTimeout(() => {
+                document.getElementById('intro-msg').classList.add('hidden');
+                const memContainer = document.getElementById('memories-container');
+                memContainer.classList.remove('hidden');
+                setTimeout(() => {
+                    memContainer.classList.remove('opacity-0', 'translate-y-10');
+                }, 50);
+            }, 500);
+        }
 
-        canvas.click(function(e) {
-            playAudio();
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            if (seed.hover(x, y)) {
-                hold = 0; 
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
-            }
-        }).mousemove(function(e) {
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            canvas.toggleClass('hand', seed.hover(x, y));
-        });
+        function showFinalWish() {
+            const header = document.getElementById('birthday-header');
+            header.classList.remove('hidden');
+            setTimeout(() => {
+                header.classList.remove('opacity-0', 'translate-y-10');
+            }, 50);
+            
+            const finalWish = document.getElementById('final-wish');
+            finalWish.classList.remove('hidden');
+            setTimeout(() => {
+                finalWish.classList.remove('opacity-0', 'translate-y-10');
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 50);
+            
+            startHeartIntensity();
+        }
 
-        var seedAnimate = eval(Jscex.compile("async", function () {
-            seed.draw();
-            while (hold) {
-                $await(Jscex.Async.sleep(10));
-            }
-            while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
-            }
-            while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-        }));
+        // Floating Hearts Generator (Heavy Density)
+        const heartsContainer = document.getElementById('hearts-container');
+        let heartInterval;
 
-        var growAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canGrow());
-        }));
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const heartTypes = ['❤️', '💖', '💝', '💕'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2.5 + 2.5 + 's'; 
+            heart.style.fontSize = Math.random() * 22 + 12 + 'px'; 
+            heart.style.transform = `translateX(${Math.random() * 20 - 10}px)`;
+            
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
 
-        var flowAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canFlower());
-        }));
+        heartInterval = setInterval(createHeart, 180); 
 
-        var moveAnimate = eval(Jscex.compile("async", function () {
-            tree.snapshot("p1", 240, 0, 610, 680);
-            while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-            foot.draw();
-            tree.snapshot("p2", 500, 0, 610, 680);
-
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
-            $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
-        }));
-
-        var textAnimate = eval(Jscex.compile("async", function () {
-            $("#code").show().typewriter();
-        }));
-	    
-        var runAsync = eval(Jscex.compile("async", function () {
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
-            textAnimate().start();
-        }));
-
-        runAsync().start();
-    })();
+        function startHeartIntensity() {
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeart, 45); 
+        }
     </script>
 </body>
 </html>
